@@ -1,0 +1,20 @@
+{% extends "welcome.html" %}
+
+{% block title %}Withdrawal Success{% endblock %}
+{% block page_heading %}Withdrawal Complete{% endblock %}
+{% block page_subtitle %}Please collect your cash and keep your receipt safe.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Hello, <span class="highlight-name">{{ username }}</span></h2>
+        <p class="success-text">Rs. {{ w_amount }} withdrawn successfully.</p>
+        <p class="summary-label">Current balance</p>
+        <div class="amount">Rs. {{ balance }}</div>
+    </div>
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Back to Home">
+    </form>
+</section>
+{% endblock %}

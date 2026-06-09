@@ -1,0 +1,28 @@
+{% extends "welcome.html" %}
+
+{% block title %}Deposit{% endblock %}
+{% block page_heading %}Deposit Money{% endblock %}
+{% block page_subtitle %}Add funds to your account quickly and securely.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter Deposit Amount</h2>
+        <p>Type the amount you want to deposit.</p>
+    </div>
+
+    <form action="/desposite" method="post" class="form-stack">
+        <div class="field-group">
+            <label for="d_amount">Amount</label>
+            <input id="d_amount" type="number" name="d_amount" required min="1" placeholder="Enter amount">
+        </div>
+        <div class="button-row">
+            <input type="submit" value="Deposit">
+        </div>
+    </form>
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Cancel">
+    </form>
+</section>
+{% endblock %}

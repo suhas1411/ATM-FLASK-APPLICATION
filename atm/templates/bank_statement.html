@@ -1,0 +1,58 @@
+{% extends "welcome.html" %}
+
+{% block title %}Bank Statement{% endblock %}
+{% block page_class %}statement-page{% endblock %}
+{% block page_heading %}Bank Statement{% endblock %}
+{% block page_subtitle %}Review your recent account transactions in a clean statement table.{% endblock %}
+
+{% block content %}
+<section class="table-card statement-card">
+    <div class="card-header">
+        <h2>Transaction History</h2>
+        <div class="statement-meta">
+            <span>Username: <strong>{{ username }}</strong></span>
+            <span>Account No: <strong>{{ ac_no }}</strong></span>
+        </div>
+    </div>
+
+    {% if data %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Transaction Type</th>
+                    <th>Date & Time</th>
+                    <th>Amount</th>
+                    <th>Before Balance</th>
+                    <th>After Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ i[2] }}</td>
+                    <td>{{ i[3] }}</td>
+                    <td>Rs. {{ i[4] }}</td>
+                    <td>Rs. {{ i[5] }}</td>
+                    <td>Rs. {{ i[6] }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="total-row">
+                    <td colspan="4">Total</td>
+                    <td>Rs. {{ sum_b_balance }}</td>
+                    <td>Rs. {{ sum_a_balance }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">No transaction history found.</div>
+    {% endif %}
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Back to Home">
+    </form>
+</section>
+{% endblock %}

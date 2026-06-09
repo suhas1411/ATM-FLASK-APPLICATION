@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ATM Banking{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell {% block page_class %}{% endblock %}">
+        <section class="brand-panel">
+            <div class="brand-mark">ATM</div>
+            <p class="eyebrow">Secure banking system</p>
+            <h1>{% block page_heading %}Welcome to ATM Banking{% endblock %}</h1>
+            <p class="page-subtitle">{% block page_subtitle %}Simple, fast and safe transactions for your account.{% endblock %}</p>
+        </section>
+
+        {% block content %}
+        <section class="atm-card compact-card">
+            <h2>Start Banking</h2>
+            <p>Continue to enter your account details.</p>
+            <form action="/ac_details" class="action-form">
+                <input type="submit" value="Proceed" class="btn btn-primary">
+            </form>
+        </section>
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 ATM Banking System | Secure Transactions</p>
+    </footer>
+</body>
+</html>

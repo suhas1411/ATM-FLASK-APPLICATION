@@ -1,0 +1,24 @@
+{% extends "welcome.html" %}
+
+{% block title %}Deposit Success{% endblock %}
+{% block page_heading %}Deposit Complete{% endblock %}
+{% block page_subtitle %}Your money has been added to your account successfully.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Hello, <span class="highlight-name">{{ username }}</span></h2>
+        <p class="success-text">Amount deposited successfully.</p>
+        <p class="summary-label">Current balance</p>
+        <div class="amount">Rs. {{ balance }}</div>
+    </div>
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Back to Home">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+</section>
+{% endblock %}

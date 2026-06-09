@@ -1,0 +1,27 @@
+{% extends "welcome.html" %}
+
+{% block title %}Enter PIN{% endblock %}
+{% block page_heading %}Verify Your PIN{% endblock %}
+{% block page_subtitle %}A quick security check before opening your account dashboard.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter PIN</h2>
+        <p>Your PIN keeps your account protected.</p>
+    </div>
+
+    <form action="/pin" method="post" class="form-stack">
+        <input type="hidden" name="password" value="password">
+        <div class="field-group">
+            <label for="pin">PIN</label>
+            <input id="pin" type="password" name="pin" required maxlength="14" minlength="4" placeholder="Enter your PIN">
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+</section>
+{% endblock %}

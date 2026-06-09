@@ -1,0 +1,26 @@
+{% extends "welcome.html" %}
+
+{% block title %}Account Number{% endblock %}
+{% block page_heading %}Account Login{% endblock %}
+{% block page_subtitle %}Enter your account number to begin a secure ATM session.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter Account Number</h2>
+        <p>Use the format XXXX XXXX XXXX.</p>
+    </div>
+
+    <form action="/ac_details" method="post" class="form-stack">
+        <div class="field-group">
+            <label for="ac_no">Account number</label>
+            <input id="ac_no" type="text" name="ac_no" required maxlength="14" minlength="14" placeholder="1234 5678 9012">
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+</section>
+{% endblock %}

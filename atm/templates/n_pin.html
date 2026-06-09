@@ -1,0 +1,35 @@
+{% extends "welcome.html" %}
+
+{% block title %}New PIN{% endblock %}
+{% block page_heading %}Create New PIN{% endblock %}
+{% block page_subtitle %}Choose and confirm your new secure PIN.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter New PIN</h2>
+        <p>Both PIN entries must match.</p>
+    </div>
+
+    <form action="/update_pin2" method="post" class="form-stack">
+        <input type="hidden" name="u_pin" value="u_pin">
+        <div class="field-group">
+            <label for="ch_pin1">New PIN</label>
+            <input id="ch_pin1" type="password" name="ch_pin1" required minlength="4" placeholder="Enter new PIN">
+        </div>
+        <div class="field-group">
+            <label for="ch_pin2">Re-enter New PIN</label>
+            <input id="ch_pin2" type="password" name="ch_pin2" required minlength="4" placeholder="Confirm new PIN">
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Cancel">
+    </form>
+</section>
+{% endblock %}

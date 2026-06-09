@@ -1,0 +1,23 @@
+{% extends "welcome.html" %}
+
+{% block title %}Balance{% endblock %}
+{% block page_heading %}Balance Summary{% endblock %}
+{% block page_subtitle %}Your latest account balance is shown below.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Hello, <span class="highlight-name">{{ username }}</span></h2>
+        <p class="summary-label">Total balance</p>
+        <div class="amount">Rs. {{ balance }}</div>
+    </div>
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Back to Home">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+</section>
+{% endblock %}

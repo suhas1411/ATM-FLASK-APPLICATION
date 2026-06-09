@@ -1,0 +1,26 @@
+{% extends "welcome.html" %}
+
+{% block title %}Home{% endblock %}
+{% block page_heading %}Hello, {{ username }}{% endblock %}
+{% block page_subtitle %}Choose a service from your ATM dashboard.{% endblock %}
+
+{% block content %}
+<section class="atm-card">
+    <form action="/logout" class="logout-form">
+        <input type="submit" value="Logout">
+    </form>
+
+    <div class="card-header">
+        <h2>Welcome, <span class="highlight-name">{{ username }}</span></h2>
+        <p>All banking options are ready for you.</p>
+    </div>
+
+    <div class="menu-grid">
+        <form action="/check_balance"><input type="submit" value="Check Balance"></form>
+        <form action="/desposite"><input type="submit" value="Deposit"></form>
+        <form action="/withdraw"><input type="submit" value="Withdraw"></form>
+        <form action="/update_pin"><input type="submit" value="Change PIN"></form>
+        <form action="/bank_statement"><input type="submit" value="Bank Statement"></form>
+    </div>
+</section>
+{% endblock %}

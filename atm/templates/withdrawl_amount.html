@@ -1,0 +1,31 @@
+{% extends "welcome.html" %}
+
+{% block title %}Withdraw Amount{% endblock %}
+{% block page_heading %}Withdraw Money{% endblock %}
+{% block page_subtitle %}Enter the amount you want to withdraw from your account.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter Withdrawal Amount</h2>
+        <p>Make sure the amount is within your available balance.</p>
+    </div>
+
+    <form action="/withdraw_amount" method="post" class="form-stack">
+        <input type="hidden" name="w_form" value="w_form">
+        <div class="field-group">
+            <label for="w_amount">Amount</label>
+            <input id="w_amount" type="number" name="w_amount" required min="1" placeholder="Enter amount">
+        </div>
+        <input type="submit" value="Withdraw">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Cancel">
+    </form>
+</section>
+{% endblock %}

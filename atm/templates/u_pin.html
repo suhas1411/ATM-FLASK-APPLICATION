@@ -1,0 +1,31 @@
+{% extends "welcome.html" %}
+
+{% block title %}Change PIN{% endblock %}
+{% block page_heading %}Change Your PIN{% endblock %}
+{% block page_subtitle %}Confirm your current PIN before creating a new one.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter Current PIN</h2>
+        <p>We will verify it before allowing a new PIN.</p>
+    </div>
+
+    <form action="/update_pin" method="post" class="form-stack">
+        <input type="hidden" name="c_pin" value="c_pin">
+        <div class="field-group">
+            <label for="ch_pin">Current PIN</label>
+            <input id="ch_pin" type="password" name="ch_pin" required minlength="4" placeholder="Enter current PIN">
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Cancel">
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "welcome.html" %}
+
+{% block title %}Withdraw PIN{% endblock %}
+{% block page_heading %}Confirm Withdrawal{% endblock %}
+{% block page_subtitle %}Enter your PIN before selecting the withdrawal amount.{% endblock %}
+
+{% block content %}
+<section class="atm-card compact-card">
+    <div class="card-header">
+        <h2>Enter PIN</h2>
+        <p>This keeps your withdrawal secure.</p>
+    </div>
+
+    <form action="/withdraw" method="post" class="form-stack">
+        <div class="field-group">
+            <label for="w_pin">PIN</label>
+            <input id="w_pin" type="password" name="w_pin" required minlength="4" placeholder="Enter your PIN">
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if info %}
+    <p class="notice">{{ info }}</p>
+    {% endif %}
+
+    <form action="/home" class="action-form">
+        <input type="submit" value="Cancel">
+    </form>
+</section>
+{% endblock %}
